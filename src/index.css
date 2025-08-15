@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* NGO Dashboard Design System - Gold & Black Theme */
+
+@layer base {
+  :root {
+    /* Core Theme Colors */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+
+    /* NGO Gold Primary */
+    --primary: 46 93% 69%;  /* rgb(248, 219, 105) converted to HSL */
+    --primary-foreground: 0 0% 0%;
+    --primary-hover: 46 93% 64%;
+    --primary-glow: 46 93% 75%;
+
+    /* Black Secondary */
+    --secondary: 0 0% 0%;
+    --secondary-foreground: 46 93% 69%;
+    --secondary-hover: 0 0% 10%;
+
+    /* Card System */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --card-border: 46 93% 69%;
+
+    /* NGO Sidebar */
+    --sidebar-background: 0 0% 0%;
+    --sidebar-foreground: 46 93% 69%;
+    --sidebar-primary: 46 93% 69%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 46 93% 69%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 46 93% 69%;
+
+    /* Navigation */
+    --nav-background: 46 93% 69%;
+    --nav-foreground: 0 0% 0%;
+
+    /* Utilities */
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 46 93% 95%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 90%;
+    --input: 0 0% 95%;
+    --ring: 46 93% 69%;
+    --radius: 0.5rem;
+
+    /* Status Colors */
+    --success: 142 76% 36%;
+    --warning: 43 96% 56%;
+    --info: 217 91% 60%;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-subtle: linear-gradient(180deg, hsl(var(--background)), hsl(var(--muted)));
+    
+    /* Shadows */
+    --shadow-elegant: 0 10px 30px -10px hsl(var(--primary) / 0.2);
+    --shadow-card: 0 4px 20px -4px hsl(var(--primary) / 0.15);
+    --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.3);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  /* NGO Dashboard Components */
+  
+  /* Navigation Bar */
+  .nav-gold {
+    @apply bg-[hsl(var(--nav-background))] text-[hsl(var(--nav-foreground))] border-b border-[hsl(var(--card-border))];
+  }
+
+  /* Sidebar Styles */
+  .sidebar-ngo {
+    @apply bg-[hsl(var(--sidebar-background))] text-[hsl(var(--sidebar-foreground))] border-r border-[hsl(var(--sidebar-border))];
+  }
+
+  /* Card Variants */
+  .card-ngo {
+    @apply bg-[hsl(var(--card))] border-2 border-[hsl(var(--card-border))] shadow-[var(--shadow-card)] rounded-lg;
+  }
+
+  .card-ngo-hover {
+    @apply transition-[var(--transition-smooth)] hover:shadow-[var(--shadow-elegant)] hover:border-[hsl(var(--primary-hover))];
+  }
+
+  /* Button Variants */
+  .btn-primary-ngo {
+    @apply bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] hover:bg-[hsl(var(--primary-hover))] border border-[hsl(var(--primary))] font-medium transition-[var(--transition-smooth)];
+  }
+
+  .btn-secondary-ngo {
+    @apply bg-[hsl(var(--secondary))] text-[hsl(var(--secondary-foreground))] hover:bg-[hsl(var(--secondary-hover))] border border-[hsl(var(--primary))] font-medium transition-[var(--transition-smooth)];
+  }
+
+  .btn-outline-ngo {
+    @apply bg-transparent text-[hsl(var(--primary))] border-2 border-[hsl(var(--primary))] hover:bg-[hsl(var(--primary))] hover:text-[hsl(var(--primary-foreground))] transition-[var(--transition-smooth)];
+  }
+
+  /* Status Indicators */
+  .status-pending {
+    @apply bg-[hsl(var(--warning))] text-[hsl(var(--primary-foreground))] px-2 py-1 rounded-full text-xs font-medium;
+  }
+
+  .status-approved {
+    @apply bg-[hsl(var(--success))] text-white px-2 py-1 rounded-full text-xs font-medium;
+  }
+
+  .status-rejected {
+    @apply bg-[hsl(var(--destructive))] text-white px-2 py-1 rounded-full text-xs font-medium;
+  }
+
+  .status-active {
+    @apply bg-[hsl(var(--info))] text-white px-2 py-1 rounded-full text-xs font-medium;
+  }
+
+  /* Animations */
+  .animate-fade-in {
+    @apply animate-[fadeIn_0.3s_ease-out];
+  }
+
+  .animate-slide-in {
+    @apply animate-[slideIn_0.3s_ease-out];
+  }
+
+  /* Hover Effects */
+  .menu-item-hover {
+    @apply hover:bg-[hsl(var(--primary))] hover:text-[hsl(var(--primary-foreground))] transition-[var(--transition-smooth)] cursor-pointer;
+  }
+
+  /* Form Elements */
+  .input-ngo {
+    @apply border border-[hsl(var(--border))] bg-[hsl(var(--input))] focus:ring-2 focus:ring-[hsl(var(--ring))] focus:border-[hsl(var(--primary))] transition-[var(--transition-smooth)];
+  }
+}
+
+@layer utilities {
+  /* Custom Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideIn {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
+
+  @keyframes goldGlow {
+    0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.3); }
+    50% { box-shadow: 0 0 30px hsl(var(--primary-glow) / 0.5); }
+  }
+
+  /* Utility Classes */
+  .text-gold { @apply text-[hsl(var(--primary))]; }
+  .bg-gold { @apply bg-[hsl(var(--primary))]; }
+  .border-gold { @apply border-[hsl(var(--primary))]; }
+  .shadow-gold { @apply shadow-[var(--shadow-elegant)]; }
+  .glow-gold { @apply animate-[goldGlow_3s_ease-in-out_infinite]; }
+}
